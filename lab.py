@@ -4,10 +4,6 @@ import math
 from itertools import product
 
 
-def todo(name):
-    raise NotImplementedError(f"Complete {name} in lab.py · 请在 lab.py 补全 {name}")
-
-
 def dot(a, b):
     return sum(x*y for x, y in zip(a, b, strict=True))
 
@@ -27,8 +23,7 @@ def lab22(rng):
         hits = flips = 0
         for b, a in product(records, repeat=2):
             h = encode(*b)
-            # TODO z · See README.md for the exercise.
-            z = todo("z")
+            z = add(h, r, dot(r, add(encode(*a), h, -1)))
             pred = int(math.sqrt(2)*z[0] > .5)
             target = a[0] or b[1]
             hits += pred == target
